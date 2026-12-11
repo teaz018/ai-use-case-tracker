@@ -38,7 +38,7 @@ export function App() {
           ? <Navigate to={home} replace />
           : <AuthForm key="signup" signup />} />
         <Route path="/my-use-cases" element={session
-          ? <MyUseCases email={session.user.email} />
+          ? <MyUseCases key={session.user.id} user={session.user} />
           : <Navigate to="/login" replace />} />
         <Route path="*" element={<Navigate to={home} replace />} />
       </Routes>
