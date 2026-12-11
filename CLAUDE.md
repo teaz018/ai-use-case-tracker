@@ -4,17 +4,17 @@ Brainster AI Implementers Academy project. Employees log how they use AI at work
 
 ## Stack and local development
 
-Use Vite, React, Tailwind CSS, and `@supabase/supabase-js` with Supabase Auth and Postgres. Deploy on Netlify. Use the free tiers.
+The app uses Vite, React, React Router, Tailwind CSS, and `@supabase/supabase-js` with Supabase Auth and Postgres. Deploy on Netlify using the free tiers.
 
-The app has yet to be scaffolded. Use this planned layout and update it as the app takes shape.
-
-- `src/` contains the React app, pages, shared components, and Supabase client.
+- `src/` contains the auth form, protected My use cases page, routing, and Supabase client.
 - `public/_redirects` contains the Netlify SPA fallback.
 - `supabase/migrations/` contains the SQL for the schema, constraints, triggers, and RLS policies so the database can be rebuilt from source.
-- `.claude/skills/<skill-name>/SKILL.md` contains a project-specific Claude Code skill.
-- `.env.example` lists `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` with empty values. Keep `.env` in `.gitignore`.
+- `.claude/skills/<skill-name>/SKILL.md` is the planned location for a project-specific Claude Code skill.
+- `.env.example` lists the two public Supabase configuration variables. Git ignores `.env` and `.env.local`.
 
-After scaffolding, run `npm install`, copy `.env.example` to `.env`, and fill in the Supabase project URL and public anon or publishable key. Run `npm run dev` for local development, `npm run build` for the production build, and `npm run preview` to preview the build.
+From the repository root, run `npm install` and copy `.env.example` to `.env.local`. Set `VITE_SUPABASE_URL` to your Supabase project URL and `VITE_SUPABASE_ANON_KEY` to its publishable key or legacy anon key. Start the app with `npm run dev` and restart Vite after changing the environment file. Run `npm run build` to build into `dist/`, and `npm run preview` to preview the build.
+
+Before testing signup, confirm the first migration is applied to the Supabase project. Signup sends the trimmed name as `options.data.full_name`. The database trigger creates the employee profile. Supabase persists the session across refreshes. Visiting `/my-use-cases` while signed out redirects to `/login`.
 
 ## Product requirements
 
