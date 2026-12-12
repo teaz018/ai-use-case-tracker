@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { supabase } from './supabase';
 
 const demoAccount = {
-  email: 'manager@brainster-demo.com',
-  password: 'BrainsterDemo2026!',
+  email: 'manager@brainster.com',
+  password: 'brainsterdemo2026',
 };
 
 export function AuthForm({ signup = false }) {
