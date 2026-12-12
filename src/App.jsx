@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import { Review } from './Review';
 import { AuthForm } from './AuthForm';
 import { MyUseCases } from './MyUseCases';
 import { supabase } from './supabase';
@@ -15,6 +16,29 @@ export function App() {
     );
     return () => subscription.unsubscribe();
   }, []);
+
+  return <AppRoutes key={session?.user.id} session={session} />;
+}
+
+function AppRoutes({ session }) {
+  const [role, setRole] = useState(null);
+  const [roleError, setRoleError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const userId = session?.user.id;
+
+  useEffect(() => {
+    if (!userId) return;
+    const controller = new AbortController();
+    async function loadRole() {
+      const { data, error } = await supabase.from('profiles')
+        .select('role').eq('id', userId).abortSignal(controller.signal).single();
+      if (controller.signal.aborted) return;
+      if (error) setRoleError(true);
+      else setRole(data.role);
+    }
+    void loadRole();
+    return () => controller.abort();
+  }, [userId, attempt]);
 
   let content;
 
@@ -40,6 +64,11 @@ export function App() {
         <Route path="/my-use-cases" element={session
           ? <MyUseCases key={session.user.id} user={session.user} />
           : <Navigate to="/login" replace />} />
+        <Route path="/review" element={!session
+          ? <Navigate to="/login" replace />
+          : role === 'manager' ? <Review />
+          : role === null ? <p role="status">{!roleError && 'Checking access…'}</p>
+          : <Navigate to={home} replace />} />
         <Route path="*" element={<Navigate to={home} replace />} />
       </Routes>
     );
@@ -48,11 +77,29 @@ export function App() {
   return (
     <>
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-5xl px-6 py-5 font-semibold text-slate-900">
+        <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 px-6 py-5 font-semibold text-slate-900">
           AI Use-Case Tracker
+          {role === 'manager' && (
+            <nav className="flex gap-5 text-sm" aria-label="Main">
+              <NavLink to="/my-use-cases">My use cases</NavLink>
+              <NavLink to="/review">Review</NavLink>
+            </nav>
+          )}
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-6 py-12 sm:py-20">{content}</main>
+      <main className="mx-auto max-w-5xl px-6 py-12 sm:py-20">
+        {roleError && (
+          <div className="panel mb-6">
+            <p role="alert" className="mb-4 text-red-700">Could not check review access.</p>
+            <button className="secondary-button mr-4" onClick={() => {
+              setRoleError(false);
+              setAttempt((value) => value + 1);
+            }}>Try again</button>
+            <NavLink to="/my-use-cases">My use cases</NavLink>
+          </div>
+        )}
+        {content}
+      </main>
     </>
   );
 }
