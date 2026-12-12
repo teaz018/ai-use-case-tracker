@@ -80,7 +80,7 @@ function AppRoutes({ session }) {
   }
 
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 px-6 py-5 font-semibold text-slate-900">
           AI Use-Case Tracker
@@ -93,7 +93,7 @@ function AppRoutes({ session }) {
           )}
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-6 py-12 sm:py-20">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12 sm:py-20">
         {roleError && (
           <div className="panel mb-6">
             <p role="alert" className="mb-4 text-red-700">Could not check manager access.</p>
@@ -106,6 +106,12 @@ function AppRoutes({ session }) {
         )}
         {content}
       </main>
-    </>
+      <footer className="border-t border-slate-200 bg-white px-6 py-5 text-center text-sm">
+        <a href="https://github.com/teaz018/ai-use-case-tracker" target="_blank" rel="noopener noreferrer">
+          View on GitHub <span aria-hidden="true">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </footer>
+    </div>
   );
 }
