@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import { Dashboard } from './Dashboard';
 import { Review } from './Review';
 import { AuthForm } from './AuthForm';
 import { MyUseCases } from './MyUseCases';
@@ -40,6 +41,13 @@ function AppRoutes({ session }) {
     return () => controller.abort();
   }, [userId, attempt]);
 
+  function managerPage(page) {
+    if (!session) return <Navigate to="/login" replace />;
+    if (roleError) return null;
+    if (role === null) return <p role="status">Checking access...</p>;
+    return role === 'manager' ? page : <Navigate to="/my-use-cases" replace />;
+  }
+
   let content;
 
   if (!supabase) {
@@ -64,11 +72,8 @@ function AppRoutes({ session }) {
         <Route path="/my-use-cases" element={session
           ? <MyUseCases key={session.user.id} user={session.user} />
           : <Navigate to="/login" replace />} />
-        <Route path="/review" element={!session
-          ? <Navigate to="/login" replace />
-          : role === 'manager' ? <Review />
-          : role === null ? <p role="status">{!roleError && 'Checking access…'}</p>
-          : <Navigate to={home} replace />} />
+        <Route path="/review" element={managerPage(<Review />)} />
+        <Route path="/dashboard" element={managerPage(<Dashboard />)} />
         <Route path="*" element={<Navigate to={home} replace />} />
       </Routes>
     );
@@ -80,9 +85,10 @@ function AppRoutes({ session }) {
         <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 px-6 py-5 font-semibold text-slate-900">
           AI Use-Case Tracker
           {role === 'manager' && (
-            <nav className="flex gap-5 text-sm" aria-label="Main">
+            <nav className="flex flex-wrap gap-5 text-sm" aria-label="Main">
               <NavLink to="/my-use-cases">My use cases</NavLink>
               <NavLink to="/review">Review</NavLink>
+              <NavLink to="/dashboard">Dashboard</NavLink>
             </nav>
           )}
         </div>
@@ -90,7 +96,7 @@ function AppRoutes({ session }) {
       <main className="mx-auto max-w-5xl px-6 py-12 sm:py-20">
         {roleError && (
           <div className="panel mb-6">
-            <p role="alert" className="mb-4 text-red-700">Could not check review access.</p>
+            <p role="alert" className="mb-4 text-red-700">Could not check manager access.</p>
             <button className="secondary-button mr-4" onClick={() => {
               setRoleError(false);
               setAttempt((value) => value + 1);
