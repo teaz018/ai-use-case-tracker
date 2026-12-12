@@ -6,7 +6,7 @@ Brainster AI Implementers Academy project. Employees log how they use AI at work
 
 The app uses Vite, React, React Router, Tailwind CSS, and `@supabase/supabase-js` with Supabase Auth and Postgres. Deploy on Netlify using the free tiers.
 
-- `src/` contains the auth form, protected My use cases page, routing, and Supabase client.
+- `src/` contains the auth form, protected My use cases page, manager-only Review page (`/review`), routing, and Supabase client. Review reads author names from `use_case_authors` because profiles are self-readable only.
 - `public/_redirects` contains the Netlify SPA fallback.
 - `supabase/migrations/` contains the SQL for the schema, constraints, triggers, and RLS policies so the database can be rebuilt from source.
 - `.claude/skills/<skill-name>/SKILL.md` is the planned location for a project-specific Claude Code skill.
