@@ -9,7 +9,7 @@ The app uses Vite, React, React Router, Tailwind CSS, and `@supabase/supabase-js
 - `src/` contains the auth form, protected My use cases page, manager-only Review page (`/review`), routing, and Supabase client. Review reads author names from `use_case_authors` because profiles are self-readable only.
 - `public/_redirects` contains the Netlify SPA fallback.
 - `supabase/migrations/` contains the SQL for the schema, constraints, triggers, and RLS policies so the database can be rebuilt from source.
-- `.claude/skills/<skill-name>/SKILL.md` is the planned location for a project-specific Claude Code skill.
+- Use `.claude/skills/new-dashboard-card/SKILL.md` for manager dashboard metrics. The manager-only `/dashboard` page in `src/Dashboard.jsx` shares pagination with Review through `src/readAll.js` and calculates metrics in `src/dashboardMetrics.js`.
 - `.env.example` lists the two public Supabase configuration variables. Git ignores `.env` and `.env.local`.
 
 From the repository root, run `npm install` and copy `.env.example` to `.env.local`. Set `VITE_SUPABASE_URL` to your Supabase project URL and `VITE_SUPABASE_ANON_KEY` to its publishable key or legacy anon key. Start the app with `npm run dev` and restart Vite after changing the environment file. Run `npm run build` to build into `dist/`, and `npm run preview` to preview the build.
